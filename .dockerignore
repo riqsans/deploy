@@ -1,0 +1,11 @@
+target/
+!target/*.jar
+*.class
+*.log
+.git/
+.mvn/
+mvnw
+mvnw.cmd
+HELP.md
+Dockerfile
+.dockerignore

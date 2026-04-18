@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home - Tugas Docker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { align-items: flex-start; padding: 2rem; justify-content: center; }
+    </style>
+</head>
+<body>
+    <div class="table-container">
+        <h1 th:text="'MY Website ' + ${nim}">MY Website [NIM]</h1>
+        <div class="alert">Selamat datang di aplikasi!</div>
+        <a th:href="@{/form}" style="color: var(--primary); font-weight: 600; text-decoration: none;">+ Input Data Mahasiswa</a>
+        
+        <h2>Data Mahasiswa</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>NIM</th>
+                    <th>Jenis Kelamin</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="user, stat : ${users}">
+                    <td th:text="${stat.count}">1</td>
+                    <td th:text="${user.nama}">Nama</td>
+                    <td th:text="${user.nim}">NIM</td>
+                    <td th:text="${user.jenisKelamin}">Jenis Kelamin</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(users)}">
+                    <td colspan="4" style="text-align: center; color: var(--text-muted);">Belum ada data</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <a th:href="@{/logout}" class="btn-secondary" style="display: block; text-align: center; text-decoration: none; padding: 0.75rem; border-radius: 0.5rem;">Logout</a>
+    </div>
+</body>
+</html>
